@@ -12,7 +12,7 @@ le resolveur ne repond pas au requête.
 
 # Collecte des symptôme
 capture WireShark sur le lien du resolver
-![capture wireshark](https://github.com/linadu2/Troubleshooting-gns3/blob/main/capture_wireshark_dns1.png)
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/capture_wireshark_dns1.png)
 > le resolver refuse les requetes.  
 
 comande `cat`sur le fichier `named.conf` du resolver

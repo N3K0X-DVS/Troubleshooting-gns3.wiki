@@ -5,7 +5,7 @@ Xavier Devis \
   ---  
 
 # Identification du problème
-![capture wireshark](https://github.com/linadu2/Troubleshooting-gns3/blob/main/capture_wireshark_dns2.png)
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/capture_wireshark_dns2.png)
 > la zone woodytoys.lab est n'est pas atteignable
 
  --- 

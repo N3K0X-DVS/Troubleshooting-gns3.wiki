@@ -6,7 +6,7 @@ Xavier Devis \
 
 # Identification du problème  
 
-![capture console direction](https://github.com/linadu2/Troubleshooting-gns3/blob/main/capture_console_dns3.png)
+![capture console direction](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/capture_console_dns3.png)
 > la zone woodytoys.lab est inatteignable  
 
   ---  

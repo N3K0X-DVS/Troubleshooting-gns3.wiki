@@ -36,7 +36,7 @@ zone "." IN {
 root@resolver:/etc/bind# 
 
 ```
-> oublie de définition des zones woodytoys.lab  
+> Définition des zones woodytoys.lab absente 
 
 commande `cat`sur le fichier `named.conf` du SOA
 ```bash
@@ -63,14 +63,14 @@ zone "0.168.192.in-addr.arpa" IN {
 	file "/etc/bind/woodytoys-reverse.lab";
 };
 ```
-> oublie du subnet dans le allow-query pour 127.0.0.1
+> Subnet dans le allow-query pour 127.0.0.1 manquant
 
 
   ---  
 
 # Desription du probléme
 oublie des définition des zones woodytoys.lab  
-option allow-query malformer
+option allow-query incomplete
 
  ---  
 

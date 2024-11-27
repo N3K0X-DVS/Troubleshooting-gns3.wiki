@@ -16,7 +16,7 @@ commande `named-checkconf` sur le  resolver
 root@resolver:/etc/bind# named-checkconf
 /etc/bind/named.conf:25: inherited 'forward first;' for rfc1918 zone '0.168.192.in-addr.arpa' - did you want 'forward only;'?
 ```
-> oublie du "forward only" pour les zones "woodytoys.lab" et "0.168.192.in-addr.arpa" 
+> "forward only" manquant pour les zones "woodytoys.lab" et "0.168.192.in-addr.arpa" 
 
 commande `cat` sur le fichier ´named.conf´ du SOA
 ```bash
@@ -39,7 +39,7 @@ options {
   ---  
 
 # Desription du probléme
-le resolver a un problem de definition des zone liée au domoane woodytoys.lab  
+le resolver a un problem de definition des zone liée au domaine woodytoys.lab  
 le SOA n'est pas configuré pour répondre au requete du resolver et la definition du `allow-query` est mauvaise  
 
   ---  

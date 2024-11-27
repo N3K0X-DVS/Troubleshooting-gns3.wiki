@@ -48,6 +48,7 @@ zone "0.168.192.in-addr.arpa" IN {
         forwarders{192.168.0.3;};
 };
 ```
+
 > la range d'ip du allow-recursion n'est pas bonne
 
  --- 

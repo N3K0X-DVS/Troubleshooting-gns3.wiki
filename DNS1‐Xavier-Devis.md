@@ -53,7 +53,7 @@ zone "0.168.192.in-addr.arpa" IN {
 
  --- 
 
-# Desription du probléme
+# Description du probléme
 l'erreur se trouve dans le fichier 'named.conf' du resolver, la range d'ip n'étant pas bonne il refuse les requête
 
  --- 

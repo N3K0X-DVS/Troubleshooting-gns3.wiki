@@ -41,7 +41,7 @@ Analyse des logs et de la capture Wireshark
 3. Logs DNS : erreurs "network unreachable:
     * Les logs du serveur DNS indiquent des échecs à résoudre la zone `woodytoys.lab`, ainsi que des erreurs "network unreachable" pour les requêtes externes. Cela veut dire qu'il y a un problème de configuration dans le fichier `named.conf` ou dans le fichier de zone.
 ### analyse des fichiers de configuration
-
+Après avoir analyser les fichiers de configuration, j'ai remarquer une erreur dans le fichier `named.conf` du SOA
 
  --- 
 

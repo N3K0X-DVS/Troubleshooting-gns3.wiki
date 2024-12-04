@@ -31,7 +31,7 @@ Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe su
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_3.png)
 
 Analyse des logs et de la capture Wireshark
-1. Requêtes DNS échouées: > * Les clients DNS font des requêtes vers le serveur SOA pour résoudre les noms de domaine mail.woodytoys.lab et www.woodytoys.lab.
+1. Requêtes DNS échouées:> Les clients DNS font des requêtes vers le serveur SOA pour résoudre les noms de domaine mail.woodytoys.lab et www.woodytoys.lab.
 
  --- 
 # Identification du problème

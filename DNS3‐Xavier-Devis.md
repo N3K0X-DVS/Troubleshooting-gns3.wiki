@@ -38,10 +38,10 @@ Analyse des logs et de la capture Wireshark
     * Les logs confirment qu’aucune zone pour `woodytoys.lab` n’est définie dans le résolveur. Par conséquent, les requêtes pour ce domaine échouent a chaque fois, rendant les services `www` et `mail` inaccessibles.
 
 ### analyse des fichiers de configuration
-Après avoir analyser les fichiers de configuration, j'ai remarquer une erreur dans le fichier `named.conf` du SOA
+Après avoir analyser les fichiers de configuration, j'ai remarquer que le fichier de config du résolveur étais presque "vide".
 
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_4.png)
->problème au niveau de listen-on et allow-query.
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_4.png)
+>manque la partie zone de `woodytoys.lab`
 
  --- 
 

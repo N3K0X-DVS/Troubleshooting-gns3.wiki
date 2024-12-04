@@ -6,6 +6,7 @@ Xavier Devis \
 Après avoir lancé la simulation, j'ai démarré le serveur DHCP avec la commande `dhcpd`. Ensuite, j'ai démarré les serveurs résolveur et SOA avec la commande `named` (sans les logs pour commencer).
 
 J'ai effectué un ping vers 8.8.8.8 depuis la direction, et cela a fonctionné. En revanche, pour `www.google.com`, le ping n'est pas passé (`erreur : Temporary failure in name resolution`).
+
  ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
  ---  
 

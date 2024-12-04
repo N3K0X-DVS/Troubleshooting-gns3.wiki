@@ -13,7 +13,38 @@ En revanche, le ping vers `www.woodytoys.lab` ne fonctionne pas. `Erreur : Name 
 J'ai donc essayé avec `mail.woodytoys.lab`, et j'ai eu la même erreur.
 
 ![capture console direction](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_1.png)
+
  ---
+
+# Outils utilisés
+## Logs des serveurs
+J'ai relancé les commandes ping, mais cette fois en activant les logs des serveurs résolveur/SOA en utilisant `named -g`.
+
+`ping www.google.com`: 
+  
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_2.png)
+>Des erreurs sont apparues : network unreachable resolving 'www.woodytoys.lab'...
+
+### Wireshark
+Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe sur le réseau.
+
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_3.png)
+
+Analyse des logs et de la capture Wireshark
+1. Requêtes DNS échouées:
+    * Les clients DNS font des requêtes vers le serveur SOA pour résoudre les noms de domaine `mail.woodytoys.lab` et `www.woodytoys.lab`.
+    * Les réponses contiennent l’erreur "No such name", indiquant que la zone `woodytoys.lab` n’est pas correctement configurée.
+2. ICMP "Port unreachable":
+    * Des messages ICMP montrent que le serveur SOA est accessible. Mais il ne parvient pas à répondre sur le port 53, ce qui demontre un problème de service DNS ou de configuration.
+3. Logs DNS : erreurs "network unreachable:
+    * Les logs du serveur DNS indiquent des échecs à résoudre la zone `woodytoys.lab`, ainsi que des erreurs "network unreachable" pour les requêtes externes. Cela veut dire qu'il y a un problème de configuration dans le fichier `named.conf` ou dans le fichier de zone.
+### analyse des fichiers de configuration
+Après avoir analyser les fichiers de configuration, j'ai remarquer une erreur dans le fichier `named.conf` du SOA
+
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_4.png)
+>problème au niveau de listen-on et allow-query.
+
+ --- 
 
 # Identification du problème  
 ![capture console direction](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/wireshark%20dns3.png)

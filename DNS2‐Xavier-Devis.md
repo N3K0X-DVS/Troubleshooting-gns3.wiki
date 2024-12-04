@@ -16,6 +16,22 @@ J'ai également essayé avec `mail.woodytoys.lab`, et la même erreur est apparu
 
  ---
 
+# Outils utilisés
+## Logs des serveurs
+J'ai relancé les commandes ping, mais cette fois en activant les logs des serveurs résolveur/SOA en utilisant `named -g`.
+
+`ping www.google.com`: 
+  
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/2.png)
+>Une erreur est apparue : `allow-query-cache did not match`.
+
+### Wireshark
+Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe sur le réseau.
+
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
+>Les requêtes sont refusées (`Refused`).
+
+ --- 
 # Identification du problème
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/whireshark%20dns2.png)
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/capture_wireshark_dns2.png)

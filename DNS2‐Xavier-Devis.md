@@ -74,9 +74,8 @@ Changer dans le `named.conf` du SOA (du `listen-on` et `allow-query`)
 
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_5.png)
 
-ajout du `forward only`pour les 2 zone woodytots.lab  
-changement des ip autoriser pour le SOA  
-correction du `allow-query`  
+### Vérification
+ 
 ```bash
 root@direction:/# ping mail.woodytoys.lab
 PING mail.woodytoys.lab (192.168.0.5) 56(84) bytes of data.

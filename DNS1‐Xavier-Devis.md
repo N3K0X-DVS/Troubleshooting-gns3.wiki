@@ -25,7 +25,7 @@ Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe su
 >Les requêtes sont refusées (`Refused`).
 
 ### lecture des fichiers de config
-j'ai examiner le fichier de config du resolveur
+j'ai examiner le fichier de config du resolveur.
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/5.png)
 
  ---

@@ -34,10 +34,9 @@ Analyse des logs et de la capture Wireshark
 1. Requêtes DNS échouées:
     * Les clients DNS font des requêtes vers le serveur SOA pour résoudre les noms de domaine `mail.woodytoys.lab` et `www.woodytoys.lab`.
     * Les réponses contiennent l’erreur "No such name", indiquant que la zone `woodytoys.lab` n’est pas correctement configurée.
-2. ICMP "Port unreachable":
-    * Des messages ICMP montrent que le serveur SOA est accessible. Mais il ne parvient pas à répondre sur le port 53, ce qui demontre un problème de service DNS ou de configuration.
-3. Logs DNS : erreurs "network unreachable:
-    * Les logs du serveur DNS indiquent des échecs à résoudre la zone `woodytoys.lab`, ainsi que des erreurs "network unreachable" pour les requêtes externes. Cela veut dire qu'il y a un problème de configuration dans le fichier `named.conf` ou dans le fichier de zone.
+2. Absence de zones configurées:
+    * Les logs confirment qu’aucune zone pour `woodytoys.lab` n’est définie dans le résolveur. Par conséquent, les requêtes pour ce domaine échouent a chaque fois, rendant les services `www` et `mail` inaccessibles.
+
 ### analyse des fichiers de configuration
 Après avoir analyser les fichiers de configuration, j'ai remarquer une erreur dans le fichier `named.conf` du SOA
 

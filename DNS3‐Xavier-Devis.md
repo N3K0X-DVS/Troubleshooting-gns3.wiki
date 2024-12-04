@@ -61,34 +61,3 @@ ajout des 2 zones pour woodytoys.lab
 ping vers `www.woodytoys.lab` et `mail.woodytoys.lab` fonctionnent. 
 
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_6.png)
-
-```bash
-root@direction:/# ping mail.woodytoys.lab
-PING mail.woodytoys.lab (192.168.0.5) 56(84) bytes of data.
-64 bytes from mail.woodytoys.lab (192.168.0.5): icmp_seq=1 ttl=64 time=0.906 ms
-^C
---- mail.woodytoys.lab ping statistics ---
-1 packets transmitted, 1 received, 0% packet loss, time 0ms
-rtt min/avg/max/mdev = 0.906/0.906/0.906/0.000 ms
-root@direction:/# dig -x 192.168.0.2
-
-; <<>> DiG 9.18.28-0ubuntu0.20.04.1-Ubuntu <<>> -x 192.168.0.2
-;; global options: +cmd
-;; Got answer:
-;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38815
-;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
-
-;; OPT PSEUDOSECTION:
-; EDNS: version: 0, flags:; udp: 1232
-; COOKIE: 4557059c1b1df848010000006741d52b92961ff77ebbe4e0 (good)
-;; QUESTION SECTION:
-;2.0.168.192.in-addr.arpa.	IN	PTR
-
-;; ANSWER SECTION:
-2.0.168.192.in-addr.arpa. 86400	IN	PTR	resolver.woodytoys.lab.
-
-;; Query time: 1 msec
-;; SERVER: 192.168.0.2#53(192.168.0.2) (UDP)
-;; WHEN: Sat Nov 23 13:14:19 UTC 2024
-;; MSG SIZE  rcvd: 117
-```

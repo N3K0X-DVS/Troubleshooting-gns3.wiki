@@ -69,7 +69,11 @@ En résumé : La communication entre le résolveur et le serveur SOA est incorre
 
   ---  
 
-# Proposition de solution
+# Solution et vérification
+Changer dans le `named.conf` du SOA (du `listen-on` et `allow-query`)
+
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_5.png)
+
 ajout du `forward only`pour les 2 zone woodytots.lab  
 changement des ip autoriser pour le SOA  
 correction du `allow-query`  

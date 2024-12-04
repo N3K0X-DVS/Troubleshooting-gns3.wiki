@@ -31,10 +31,12 @@ j'ai examiner le fichier de config du resolveur.
 
  --- 
 
-# Collecte des symptôme
-capture WireShark sur le lien du resolver
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
-> le resolver refuse les requetes.  
+# Collecte des symptôme et interprétation
+Le problème réseau provient d'une mauvaise configuration dans le fichier named.conf du résolveur.
+
+Une plage d'IP mal configurée pourrait exclure les adresses des utilisateurs ou serveurs internes. Ces derniers ne pourraient alors plus effectuer de requêtes récursives, entraînant des interruptions de service.
+
+Dans notre cas, le resolver refuse les requetes.  
  
  ---
 

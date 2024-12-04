@@ -29,18 +29,18 @@ j'ai examiner le fichier de config du resolveur.
 
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/5.png)
 
- ---
-
-# Identification du problème
-Ping impossible: `ping: google.com: Temporary failure in name resolution`
-le resolveur ne repond pas au requête.
-
  --- 
 
 # Collecte des symptôme
 capture WireShark sur le lien du resolver
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
 > le resolver refuse les requetes.  
+ 
+ ---
+
+# Identification du problème
+Ping impossible: `ping: google.com: Temporary failure in name resolution`
+le resolveur ne repond pas au requête.
 
 comande `cat`sur le fichier `named.conf` du resolver
  

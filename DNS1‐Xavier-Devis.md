@@ -12,6 +12,7 @@ J'ai effectué un ping vers 8.8.8.8 depuis la direction, et cela a fonctionné. 
 ## Outils utilisés
 ### Logs des serveurs
 J'ai relancé les commandes ping, mais cette fois en activant les logs des serveurs résolveur/SOA en utilisant named -g.
+
 `ping www.google.com`: 
  ---
 

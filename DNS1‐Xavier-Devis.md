@@ -15,13 +15,13 @@ J'ai relancé les commandes ping, mais cette fois en activant les logs des serve
 
 `ping www.google.com`: 
   
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/2.png)
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/2.png)
 >Une erreur est apparue : `allow-query-cache did not match`.
 
 ### Wireshark
 Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe sur le réseau.
 
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
 >Les requêtes sont refusées (`Refused`).
 
  --- 
@@ -39,7 +39,7 @@ Dans notre cas, le resolver refuse les requetes.
 ### lecture des fichiers de config
 j'ai examiner le fichier de config du resolveur.
 
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/5.png)
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/5.png)
 
 > la range d'ip du allow-recursion n'est pas bonne. Ce qui résulte en une erreur.
 
@@ -51,4 +51,4 @@ corriger la range d'ip du resolver
 ## Vérification de la solution
 apres modification, les ping vers `www.google.com` et `www.woodytoys.lab` fonctionnent convenablement
 
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/8.png)
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/8.png)

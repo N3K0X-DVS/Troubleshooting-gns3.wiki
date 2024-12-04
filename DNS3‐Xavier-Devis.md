@@ -23,7 +23,7 @@ J'ai relancé les commandes ping, mais cette fois en activant les logs des serve
 `ping www.google.com`: 
   
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_2.png)
->Des erreurs sont apparues : network unreachable resolving...
+>Des erreurs sont apparues Erreur: network unreachable resolving...
 
 ### Wireshark
 Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe sur le réseau.

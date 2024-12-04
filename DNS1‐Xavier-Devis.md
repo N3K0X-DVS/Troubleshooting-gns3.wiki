@@ -9,6 +9,11 @@ J'ai effectué un ping vers 8.8.8.8 depuis la direction, et cela a fonctionné. 
 
  ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/1.png)
  ---  
+## Outils utilisés
+### Logs des serveurs
+J'ai relancé les commandes ping, mais cette fois en activant les logs des serveurs résolveur/SOA en utilisant named -g.
+
+ ---
 
 # Identification du problème
 Ping impossible: `ping: google.com: Temporary failure in name resolution`

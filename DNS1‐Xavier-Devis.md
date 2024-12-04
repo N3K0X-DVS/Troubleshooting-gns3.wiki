@@ -14,6 +14,8 @@ J'ai effectué un ping vers 8.8.8.8 depuis la direction, et cela a fonctionné. 
 J'ai relancé les commandes ping, mais cette fois en activant les logs des serveurs résolveur/SOA en utilisant named -g.
 
 `ping www.google.com`: 
+  
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/2.png)
 
  ---
 

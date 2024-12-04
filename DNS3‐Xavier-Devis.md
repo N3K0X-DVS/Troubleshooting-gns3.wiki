@@ -60,6 +60,8 @@ ajout des 2 zones pour woodytoys.lab
 # Vérification
 ping vers `www.woodytoys.lab` et `mail.woodytoys.lab` fonctionnent. 
 
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_6.png)
+
 ```bash
 root@direction:/# ping mail.woodytoys.lab
 PING mail.woodytoys.lab (192.168.0.5) 56(84) bytes of data.

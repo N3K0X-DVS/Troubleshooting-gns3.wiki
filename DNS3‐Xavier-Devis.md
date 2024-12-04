@@ -28,7 +28,7 @@ J'ai relancé les commandes ping, mais cette fois en activant les logs des serve
 ### Wireshark
 Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe sur le réseau.
 
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_3.png)
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_3.png)
 
 Analyse des logs et de la capture Wireshark
 1. Requêtes DNS échouées:

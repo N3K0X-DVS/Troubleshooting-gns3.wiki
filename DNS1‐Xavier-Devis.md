@@ -49,6 +49,6 @@ j'ai examiner le fichier de config du resolveur.
 corriger la range d'ip du resolver
 
 ## Vérification de la solution
-apres modification, les ping vers www.google.com et www.woodytoys.lab fonctionnent convenablement
+apres modification, les ping vers `www.google.com` et `www.woodytoys.lab` fonctionnent convenablement
 
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/8.png)

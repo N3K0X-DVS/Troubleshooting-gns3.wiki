@@ -9,7 +9,7 @@ Après avoir lancé la simulation, j'ai démarré le serveur DHCP avec la comman
 
 Comme dans le cas précédent,
 j'ai effectué un ping vers `www.google.com`, et il a fonctionné.
-En revanche, le ping vers www.woodytoys.lab ne fonctionne pas. `Erreur : Name or service not known.`
+En revanche, le ping vers `www.woodytoys.lab` ne fonctionne pas. `Erreur : Name or service not known.`
 J'ai donc essayé avec `mail.woodytoys.lab`, et j'ai eu la même erreur.
 
  ---

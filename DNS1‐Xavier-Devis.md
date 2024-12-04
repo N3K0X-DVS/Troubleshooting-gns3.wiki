@@ -41,7 +41,7 @@ j'ai examiner le fichier de config du resolveur.
 
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/5.png)
 
-> la range d'ip du allow-recursion n'est pas bonne.
+> la range d'ip du allow-recursion n'est pas bonne. Ce qui résulte en une erreur.
 
  --- 
 

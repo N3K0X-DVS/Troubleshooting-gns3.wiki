@@ -43,6 +43,8 @@ Analyse des logs et de la capture Wireshark
 ### analyse des fichiers de configuration
 Après avoir analyser les fichiers de configuration, j'ai remarquer une erreur dans le fichier `named.conf` du SOA
 
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_4.png)
+
  --- 
 
 # Collecte des symptôme

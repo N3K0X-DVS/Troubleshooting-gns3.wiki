@@ -11,7 +11,8 @@ J'ai effectué un ping vers `8.8.8.8` depuis le poste du directeur, et cela a fo
 En revanche, le ping vers `www.woodytoys.lab` ne fonctionne pas. `Erreur : Name or service not known.`
 
 J'ai également essayé avec `mail.woodytoys.lab`, et la même erreur est apparue.
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/whireshark%20dns2.png
+
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_1.png)
 
  ---
 

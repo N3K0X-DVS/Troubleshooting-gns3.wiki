@@ -5,11 +5,13 @@ Xavier Devis \
   ---  
 
 # Premières observations
-Après avoir lancé la simulation, j'ai démarré le serveur DHCP avec la commande dhcpd. Ensuite, j'ai démarré les serveurs résolveur et SOA avec la commande named (sans activer les logs pour commencer).
+Après avoir lancé la simulation, j'ai démarré le serveur DHCP avec la commande `dhcpd`. Ensuite, j'ai démarré les serveurs résolveur et SOA avec la commande `named` (sans les logs pour commencer).
 
-J'ai effectué un ping vers 8.8.8.8 depuis le poste du directeur, et cela a fonctionné. Le ping vers www.google.com a également fonctionné.
-En revanche, le ping vers www.woodytoys.lab ne fonctionne pas. Erreur : Name or service not known.
-J'ai donc essayé avec mail.woodytoys.lab, et la même erreur est apparue.
+J'ai effectué un ping vers `8.8.8.8` depuis le poste du directeur, et cela a fonctionné. Le ping vers `www.google.com` a également fonctionné.
+En revanche, le ping vers `www.woodytoys.lab` ne fonctionne pas. `Erreur : Name or service not known.`
+
+J'ai également essayé avec `mail.woodytoys.lab`, et la même erreur est apparue.
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/whireshark%20dns2.png
 
  ---
 

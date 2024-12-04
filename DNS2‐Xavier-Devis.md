@@ -58,6 +58,8 @@ Les symptômes suggèrent que le serveur résolveur est capable d'atteindre le s
 le resolver a un problem de definition des zone liée au domaine woodytoys.lab  
 le SOA n'est pas configuré pour répondre au requete du resolver et la definition du `allow-query` est mauvaise  
 
+En résumé : La communication entre le résolveur et le serveur SOA est incorrecte, ce qui empêche la résolution des noms de domaine.
+
   ---  
 
 # Proposition de solution

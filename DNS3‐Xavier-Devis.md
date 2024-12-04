@@ -45,79 +45,17 @@ Après avoir analyser les fichiers de configuration, j'ai remarquer que le fichi
 
  --- 
 
-# Identification du problème  
-![capture console direction](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/wireshark%20dns3.png)
-![capture console direction](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/capture_console_dns3.png)
-> la zone woodytoys.lab est inatteignable  
+# Identification et description du problème  
+Le problème réseau provient d'un manque de configuration dans le fichier named.conf du résolveur.
 
-  ---  
-
-# Collecte des symptôme
-commande `cat` sur le fichier `named.conf` du resolver
-```bash
-options {
-	directory "/var/cache/bind";
-	allow-recursion {
-			192.168.0.0/24;
-			127.0.0.1/32;
-	};
-	// Configure the IPs to listen on here.
-	listen-on { any; };
-	listen-on-v6 { none; };
-	pid-file "/var/run/named/named.pid";
-	allow-transfer { none; };
-	dnssec-validation no;
-};
-
-zone "." IN {
-    type hint;
-    file "/usr/share/dns/root.hints";
-};
-
-root@resolver:/etc/bind# 
-
-```
-> Définition des zones woodytoys.lab absente 
-
-commande `cat`sur le fichier `named.conf` du SOA
-```bash
-options {
-        directory "/var/cache/bind";
-        allow-recursion {
-	none;
-        };
-	recursion no;
-        // Configure the IPs to listen on here.
-        listen-on { any; };
-        listen-on-v6 { none; };
-        pid-file "/var/run/named/named.pid";
-        allow-transfer { none; };
-	allow-query {127.0.0.1; 192.168.0.0/24;};
-};
-zone "woodytoys.lab" IN {
-    type master;
-    file "/etc/bind/woodytoys.lab";
-};
-
-zone "0.168.192.in-addr.arpa" IN {
-	type master;
-	file "/etc/bind/woodytoys-reverse.lab";
-};
-```
-> Subnet dans le allow-query pour 127.0.0.1 manquant
-
-
-  ---  
-
-# Desription du probléme
-oublie des définition des zones woodytoys.lab  
-option allow-query incomplete
+Les zones de woodytoys n'ont pas été configurées et les services www et mail ne sont donc pas accessibles. 
 
  ---  
 
 # Proposition de solution
 ajout des 2 zones pour woodytoys.lab  
-correction du allow-query du SOA  
+
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_5.png)
 
 ```bash
 root@direction:/# ping mail.woodytoys.lab

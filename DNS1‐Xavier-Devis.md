@@ -24,11 +24,6 @@ Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe su
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
 >Les requêtes sont refusées (`Refused`).
 
-### lecture des fichiers de config
-j'ai examiner le fichier de config du resolveur.
-
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/5.png)
-
  --- 
 
 # Collecte des symptôme et interprétation
@@ -41,39 +36,10 @@ Dans notre cas, le resolver refuse les requetes.
  ---
 
 # Identification du problème
-comande `cat`sur le fichier `named.conf` du resolver
- 
-```bash
-root@resolver:/etc/bind# cat named.conf
-options {
-    directory "/var/cache/bind";
-    allow-recursion {
-            192.168.1.0/24;     → range d’ip incorrecte
-            127.0.0.1/32;
-    };
-    // Configure the IPs to listen on here.
-    listen-on { any; };
-    listen-on-v6 { none; };
-    pid-file "/var/run/named/named.pid";
-    allow-transfer { none; };
-    dnssec-validation no;
-};
+### lecture des fichiers de config
+j'ai examiner le fichier de config du resolveur.
 
-zone "." IN {
-    type hint;
-    file "/usr/share/dns/root.hints";
-};
-
-zone "woodytoys.lab" IN {
-    type forward;
-    forwarders{192.168.0.3;};
-};
-
-zone "0.168.192.in-addr.arpa" IN {
-        type forward;
-        forwarders{192.168.0.3;};
-};
-```
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/5.png)
 
 > la range d'ip du allow-recursion n'est pas bonne.
 

@@ -40,40 +40,15 @@ Analyse des logs et de la capture Wireshark
     * Des messages ICMP montrent que le serveur SOA est accessible. Mais il ne parvient pas à répondre sur le port 53, ce qui demontre un problème de service DNS ou de configuration.
 3. Logs DNS : erreurs "network unreachable:
     * Les logs du serveur DNS indiquent des échecs à résoudre la zone `woodytoys.lab`, ainsi que des erreurs "network unreachable" pour les requêtes externes. Cela veut dire qu'il y a un problème de configuration dans le fichier `named.conf` ou dans le fichier de zone.
+### analyse des fichiers de configuration
 
- --- 
-# Identification du problème
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/whireshark%20dns2.png)
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/capture_wireshark_dns2.png)
-> la zone woodytoys.lab est n'est pas atteignable
 
  --- 
 
 # Collecte des symptôme
-commande `named-checkconf` sur le  resolver
-```bash
-root@resolver:/etc/bind# named-checkconf
-/etc/bind/named.conf:25: inherited 'forward first;' for rfc1918 zone '0.168.192.in-addr.arpa' - did you want 'forward only;'?
-```
-> "forward only" manquant pour les zones "woodytoys.lab" et "0.168.192.in-addr.arpa" 
+Le problème réseau provient d'une mauvaise configuration dans le fichier named.conf du SOA.
 
-commande `cat` sur le fichier ´named.conf´ du SOA
-```bash
-options {
-        directory "/var/cache/bind";
-        allow-recursion {
-	none;
-        };
-	recursion no;
-        // Configure the IPs to listen on here.
-        listen-on { 127.0.0.1; };
-        listen-on-v6 { none; };
-        pid-file "/var/run/named/named.pid";
-        allow-transfer { none; };
-	allow-query {127.0.0.1; 192.168.0.0/24;};
-};
-```
-> listen-on { 127.0.0.1 }, le SOA ne reponds pas au requete du resolver et oublie du subnet dans le allow-query { 127.0.0.1 } 
+Les symptômes suggèrent que le serveur résolveur est capable d'atteindre le serveur SOA (192.168.0.3), mais qu'il ne parvient pas à résoudre correctement la zone woodytoys.lab. Cela est dû à une mauvaise configuration de la zone.
 
   ---  
 

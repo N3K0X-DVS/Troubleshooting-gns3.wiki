@@ -27,7 +27,7 @@ Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe su
  --- 
 
 # Collecte des symptôme et interprétation
-Le problème réseau provient d'une mauvaise configuration dans le fichier named.conf du résolveur.
+Une erreur de configuration dans les fichier de configuration du resolveur est très probablement la cause du problème
 
 Une plage d'IP mal configurée pourrait exclure les adresses des utilisateurs ou serveurs internes. Ces derniers ne pourraient alors plus effectuer de requêtes récursives, entraînant des interruptions de service.
 

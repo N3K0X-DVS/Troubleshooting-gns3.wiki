@@ -12,7 +12,7 @@ j'ai effectué un ping vers `www.google.com`, et il a fonctionné.
 En revanche, le ping vers `www.woodytoys.lab` ne fonctionne pas. `Erreur : Name or service not known.`
 J'ai donc essayé avec `mail.woodytoys.lab`, et j'ai eu la même erreur.
 
-![capture console direction](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/wireshark%20dns3.png)
+![capture console direction](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/trois_1.png)
  ---
 
 # Identification du problème  

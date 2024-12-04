@@ -22,8 +22,8 @@ J'ai relancé les commandes ping, mais cette fois en activant les logs des serve
 
 `ping www.google.com`: 
   
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/2.png)
->Une erreur est apparue : `allow-query-cache did not match`.
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_2.png)
+>Des erreurs sont apparues : network unreachable resolving 'www.woodytoys.lab'...
 
 ### Wireshark
 Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe sur le réseau.

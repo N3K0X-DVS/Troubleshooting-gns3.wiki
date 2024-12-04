@@ -36,6 +36,10 @@ Analyse des logs et de la capture Wireshark
 1. Requêtes DNS échouées:
     * Les clients DNS font des requêtes vers le serveur SOA pour résoudre les noms de domaine `mail.woodytoys.lab` et `www.woodytoys.lab`.
     * Les réponses contiennent l’erreur "No such name", indiquant que la zone `woodytoys.lab` n’est pas correctement configurée.
+2. ICMP "Port unreachable":
+    * a
+3. Logs DNS : erreurs "network unreachable:
+    * a
 
  --- 
 # Identification du problème

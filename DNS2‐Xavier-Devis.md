@@ -28,8 +28,8 @@ J'ai relancé les commandes ping, mais cette fois en activant les logs des serve
 ### Wireshark
 Utilisation de Wireshark pour obtenir plus d'informations sur ce qui se passe sur le réseau.
 
-![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/390509418-b4780d22-9745-4457-89ee-60262a00b11b.png)
->Les requêtes sont refusées (`Refused`).
+![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_3.png)
+
 
  --- 
 # Identification du problème

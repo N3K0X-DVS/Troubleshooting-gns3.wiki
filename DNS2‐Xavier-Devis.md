@@ -59,11 +59,11 @@ Le SOA n'est pas correctement configuré pour répondre aux requêtes du résolv
 
 1. Problème de configuration du résolveur :
     
-Le résolveur (`192.168.0.2`) semble ne pas être correctement configuré pour transmettre les requêtes à 192.168.0.3 (le SOA).
+    Le résolveur (`192.168.0.2`) semble ne pas être correctement configuré pour transmettre les requêtes à 192.168.0.3 (le SOA).
 
 2. Problème de gestion de la zone sur le SOA :
     
-Le fichier de zone du SOA peut être mal configuré ou inaccessible, ce qui entraîne des erreurs lors de la tentative de résolution.
+    Le fichier de zone du SOA peut être mal configuré ou inaccessible, ce qui entraîne des erreurs lors de la tentative de résolution.
 
 En résumé : La communication entre le résolveur et le serveur SOA est incorrecte, ce qui empêche la résolution des noms de domaine.
 

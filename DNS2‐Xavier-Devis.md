@@ -44,7 +44,7 @@ Analyse des logs et de la capture Wireshark
 Après avoir analyser les fichiers de configuration, j'ai remarquer une erreur dans le fichier `named.conf` du SOA
 
 ![capture wireshark](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/deux_4.png)
-
+>problème au niveau de listen-on et allow-query.
  --- 
 
 # Collecte des symptôme

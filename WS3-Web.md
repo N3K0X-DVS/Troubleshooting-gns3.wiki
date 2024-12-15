@@ -36,7 +36,7 @@ La trace montre une interaction réseau typique entre un client (192.168.0.36) e
        - URI : `/`
        - Longueur : 487 octets
        - En-têtes HTTP
-     - Ce paquet correspond au message de demande de ressource.
+     - Ce paquet correspond donc au message de demande de ressource.
 
 ---
 
@@ -52,7 +52,7 @@ La trace montre une interaction réseau typique entre un client (192.168.0.36) e
    - **Paquet 8** : Le serveur répond à la requête avec un message HTTP 1.1 contenant un code de statut `200 OK` et des données.
      - **Détails importants** :
        - Code HTTP : `200 OK` (indique que la ressource demandée a été trouvée et transmise).
-       - Contenu : (text/html) - probablement le contenu de la page demandée.
+       - Contenu : (text/html)
        - Longueur : 733 octets (la taille totale de la réponse).
 
 ---

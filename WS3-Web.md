@@ -92,9 +92,9 @@ trace HTTP2:
 
 <html><body>
 <!--StartFragment--><html><head></head><body><h3>Analyse de la communication HTTP/2 et comparaison avec HTTP/1.1</h3>
-<p>La trace Wireshark ci-dessus montre un échange HTTP/2 entre un client (10.9.0.2) et un serveur (139.162.123.134). Nous allons d'abord analyser les étapes spécifiques à HTTP/2 avant de comparer ces échanges avec ceux observés dans la communication HTTP/1.1 classique.</p>
+<p>La trace Wireshark ci-dessus montre un échange HTTP/2 entre un client (10.9.0.2) et un serveur (139.162.123.134).</p>
 <hr>
-<h3>Étapes d'une communication HTTP/2 (Trace fournie)</h3>
+<h3>Étapes d'une communication HTTP/2</h3>
 <h4>1. <strong>Établissement de la connexion HTTP/1.1 avec mise à niveau vers HTTP/2</strong></h4>
 <ul>
 <li>
@@ -120,14 +120,14 @@ trace HTTP2:
 <h4>2. <strong>Échanges HTTP/2 : Multiplexage et échanges de flux</strong></h4>
 <ul>
 <li>
-<p><strong>Paquet 3-4</strong> : Les deux parties échangent des frames <code>SETTINGS</code> pour établir les paramètres de communication HTTP/2. Cela inclut :</p>
+<p><strong>Paquet 3-4-5-9</strong> : Les deux parties échangent des frames <code>SETTINGS</code> pour établir les paramètres de communication HTTP/2. Cela inclut :</p>
 <ul>
 <li><code>Magic</code> : Une séquence spécifique utilisée pour valider la mise à niveau vers HTTP/2.</li>
 <li>Les frames <code>SETTINGS</code> contiennent des paramètres comme la taille maximale des frames et les fenêtres.</li>
 </ul>
 </li>
 <li>
-<p><strong>Paquet 5-6</strong> : Le serveur répond à la requête GET initiale avec un header HTTP/2 contenant :</p>
+<p><strong>Paquet 6</strong> : Le serveur répond à la requête GET initiale avec un header HTTP/2 contenant :</p>
 <ul>
 <li>Code de statut : <code>200 OK</code></li>
 <li>Type de contenu : <code>text/plain</code> (indique que <code>/robots.txt</code> a été trouvé).</li>

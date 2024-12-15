@@ -177,6 +177,6 @@ En-têtes et compression | Les en-têtes sont envoyés en clair. | Compression o
 <li>HTTP/1.1 montre des échanges séquentiels, alors qu'HTTP/2 utilise le multiplexage pour exécuter plusieurs requêtes en parallèle.</li>
 <li>L’optimisation via les frames spécifiques (SETTINGS, HEADERS) et la compression des en-têtes dans HTTP/2 est absente dans HTTP/1.1.</li>
 </ul>
-<p>Si vous souhaitez une analyse plus approfondie ou une explication sur les frames spécifiques, faites-le moi savoir !</p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>

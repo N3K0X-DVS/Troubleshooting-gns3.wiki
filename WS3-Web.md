@@ -154,6 +154,16 @@ Performance | Les requêtes sont traitées séquentiellement. | Meilleures perfo
 
 
 <hr>
+<h4>1. <strong>Différences Théoriques</strong></h4>
+
+Aspect | HTTP/1.1 | HTTP/2
+-- | -- | --
+Connexion | Basé sur une connexion TCP unique. | Toujours sur TCP, mais avec multiplexage.
+Requêtes | Une requête par connexion ou utilisation de keep-alive. | Multiples requêtes simultanées via multiplexage.
+En-têtes | En-têtes textuels transmis à chaque requête. | Compression des en-têtes avec HPACK.
+Performance | Les requêtes sont traitées séquentiellement. | Meilleures performances grâce au pipelining et au multiplexage.
+
+<hr>
 <h3>Avantages de HTTP/2 par rapport à HTTP/1.1</h3>
 <ol>
 <li><strong>Multiplexage</strong> : HTTP/2 permet de gérer plusieurs requêtes et réponses simultanément via une seule connexion TCP.</li>

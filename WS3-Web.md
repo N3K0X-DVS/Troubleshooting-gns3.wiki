@@ -154,11 +154,11 @@ Performance | Les requêtes sont traitées séquentiellement. | Meilleures perfo
 
 
 <hr>
-<h4>1. <strong>Différences Théoriques</strong></h4>
+<h4>2. <strong>Différences Pratiques Observées dans les Traces</strong></h4>
 
 Aspect | HTTP/1.1 | HTTP/2
 -- | -- | --
-Connexion | Basé sur une connexion TCP unique. | Toujours sur TCP, mais avec multiplexage.
+Mise en œuvre| Communication initiale en HTTP/1.1 directement. | Début en HTTP/1.1 avec mise à niveau (<code>101</code>).
 Requêtes | Une requête par connexion ou utilisation de keep-alive. | Multiples requêtes simultanées via multiplexage.
 En-têtes | En-têtes textuels transmis à chaque requête. | Compression des en-têtes avec HPACK.
 Performance | Les requêtes sont traitées séquentiellement. | Meilleures performances grâce au pipelining et au multiplexage.

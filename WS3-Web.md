@@ -171,6 +171,7 @@ En-têtes et compression | Les en-têtes sont envoyés en clair. | Compression o
 <li><strong>Latence réduite</strong> : Grâce à la gestion efficace des requêtes simultanées.</li>
 <li><strong>Performances</strong> : Amélioration notable sur les pages web riches en contenu (e.g., images, CSS).</li>
 </ol>
+<hr>
 <h3>Conclusion</h3>
 <p>HTTP/2 représente une amélioration majeure par rapport à HTTP/1.1 en termes de performances et d'efficacité. Ces avantages sont particulièrement visibles dans les traces fournies :</p>
 <ul>

@@ -87,7 +87,7 @@ La trace montre un échange HTTP 1.1 classique, comprenant les étapes suivantes
 ---
 
 # HTTP 2
-![trace http2]()
+![trace http2](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/wiresharkhttp2.png)
 
 <html><body>
 <!--StartFragment--><html><head></head><body><h3>Analyse de la communication HTTP/2 et comparaison avec HTTP/1.1</h3>

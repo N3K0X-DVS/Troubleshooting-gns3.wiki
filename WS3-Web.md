@@ -87,6 +87,8 @@ La trace montre un échange HTTP 1.1 classique, comprenant les étapes suivantes
 ---
 
 # HTTP 2
+![trace http2]()
+
 <html><body>
 <!--StartFragment--><html><head></head><body><h3>Analyse de la communication HTTP/2 et comparaison avec HTTP/1.1</h3>
 <p>La trace Wireshark ci-dessus montre un échange HTTP/2 entre un client (10.9.0.2) et un serveur (139.162.123.134). Nous allons d'abord analyser les étapes spécifiques à HTTP/2 avant de comparer ces échanges avec ceux observés dans la communication HTTP/1.1 classique.</p>

@@ -87,3 +87,83 @@ La trace montre un échange HTTP 1.1 classique, comprenant les étapes suivantes
 ---
 
 # HTTP 2
+<html><body>
+<!--StartFragment--><html><head></head><body><h3>Analyse de la communication HTTP/2 et comparaison avec HTTP/1.1</h3>
+<p>La trace Wireshark ci-dessus montre un échange HTTP/2 entre un client (10.9.0.2) et un serveur (139.162.123.134). Nous allons d'abord analyser les étapes spécifiques à HTTP/2 avant de comparer ces échanges avec ceux observés dans la communication HTTP/1.1 classique.</p>
+<hr>
+<h3>Étapes d'une communication HTTP/2 (Trace fournie)</h3>
+<h4>1. <strong>Établissement de la connexion HTTP/1.1 avec mise à niveau vers HTTP/2</strong></h4>
+<ul>
+<li>
+<p><strong>Paquet 1</strong> : Le client effectue une requête HTTP GET vers <code>/robots.txt</code> en HTTP/1.1.</p>
+<ul>
+<li><strong>Détails importants</strong> :
+<ul>
+<li>Méthode : <code>GET</code></li>
+<li>Version : <code>HTTP/1.1</code></li>
+<li>URI : <code>/robots.txt</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Paquet 2</strong> : Le serveur répond avec un code <code>101 Switching Protocols</code>.</p>
+<ul>
+<li>Cela indique que la connexion a été mise à niveau vers HTTP/2 conformément au protocole prévu dans les en-têtes <code>Upgrade</code>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4>2. <strong>Échanges HTTP/2 : Multiplexage et échanges de flux</strong></h4>
+<ul>
+<li>
+<p><strong>Paquet 3-4</strong> : Les deux parties échangent des frames <code>SETTINGS</code> pour établir les paramètres de communication HTTP/2. Cela inclut :</p>
+<ul>
+<li><code>Magic</code> : Une séquence spécifique utilisée pour valider la mise à niveau vers HTTP/2.</li>
+<li>Les frames <code>SETTINGS</code> contiennent des paramètres comme la taille maximale des frames et les fenêtres.</li>
+</ul>
+</li>
+<li>
+<p><strong>Paquet 5-6</strong> : Le serveur répond à la requête GET initiale avec un header HTTP/2 contenant :</p>
+<ul>
+<li>Code de statut : <code>200 OK</code></li>
+<li>Type de contenu : <code>text/plain</code> (indique que <code>/robots.txt</code> a été trouvé).</li>
+<li>Données associées : transmises dans une frame séparée.</li>
+</ul>
+</li>
+<li>
+<p><strong>Paquet 8</strong> : Le client effectue une seconde requête GET vers <code>/humans.txt</code>.</p>
+<ul>
+<li><strong>Paquet 10</strong> : Le serveur répond avec un code de statut <code>404 Not Found</code>, indiquant que la ressource demandée n’existe pas.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3>Comparaison entre HTTP/1.1 (Trace précédente) et HTTP/2 (Trace actuelle)</h3>
+<h4>1. <strong>Différences Théoriques</strong></h4>
+
+Aspect | HTTP/1.1 | HTTP/2
+-- | -- | --
+Connexion | Basé sur une connexion TCP unique. | Toujours sur TCP, mais avec multiplexage.
+Requêtes | Une requête par connexion ou utilisation de keep-alive. | Multiples requêtes simultanées via multiplexage.
+En-têtes | En-têtes textuels transmis à chaque requête. | Compression des en-têtes avec HPACK.
+Performance | Les requêtes sont traitées séquentiellement. | Meilleures performances grâce au pipelining et au multiplexage.
+
+
+<hr>
+<h3>Avantages de HTTP/2 par rapport à HTTP/1.1</h3>
+<ol>
+<li><strong>Multiplexage</strong> : HTTP/2 permet de gérer plusieurs requêtes et réponses simultanément via une seule connexion TCP.</li>
+<li><strong>Compression des en-têtes</strong> : L'utilisation de HPACK réduit la quantité de données transférées.</li>
+<li><strong>Latence réduite</strong> : Grâce à la gestion efficace des requêtes simultanées.</li>
+<li><strong>Performances</strong> : Amélioration notable sur les pages web riches en contenu (e.g., images, CSS).</li>
+</ol>
+<h3>Conclusion</h3>
+<p>HTTP/2 représente une amélioration majeure par rapport à HTTP/1.1 en termes de performances et d'efficacité. Ces avantages sont particulièrement visibles dans les traces fournies :</p>
+<ul>
+<li>HTTP/1.1 montre des échanges séquentiels, alors qu'HTTP/2 utilise le multiplexage pour exécuter plusieurs requêtes en parallèle.</li>
+<li>L’optimisation via les frames spécifiques (SETTINGS, HEADERS) et la compression des en-têtes dans HTTP/2 est absente dans HTTP/1.1.</li>
+</ul>
+<p>Si vous souhaitez une analyse plus approfondie ou une explication sur les frames spécifiques, faites-le moi savoir !</p></body></html><!--EndFragment-->
+</body>
+</html>

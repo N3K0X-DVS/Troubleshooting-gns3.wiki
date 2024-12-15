@@ -33,9 +33,9 @@ La trace montre une interaction réseau typique entre un client (192.168.0.36) e
      - **Détails importants** :
        - Méthode HTTP : `GET`
        - Version du protocole : HTTP/1.1
-       - URI : `/` (probablement la page d'accueil)
+       - URI : `/`
        - Longueur : 487 octets
-       - En-têtes HTTP : incluent probablement `Host`, `User-Agent`, etc.
+       - En-têtes HTTP
      - Ce paquet correspond au message de demande de ressource.
 
 ---

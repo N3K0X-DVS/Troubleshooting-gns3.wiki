@@ -159,9 +159,9 @@ Performance | Les requêtes sont traitées séquentiellement. | Meilleures perfo
 Aspect | HTTP/1.1 | HTTP/2
 -- | -- | --
 Mise en œuvre| Communication initiale en HTTP/1.1 directement. | Début en HTTP/1.1 avec mise à niveau (<code>101</code>).
-Requêtes | Une requête par connexion ou utilisation de keep-alive. | Multiples requêtes simultanées via multiplexage.
-En-têtes | En-têtes textuels transmis à chaque requête. | Compression des en-têtes avec HPACK.
-Performance | Les requêtes sont traitées séquentiellement. | Meilleures performances grâce au pipelining et au multiplexage.
+Frames spécifiques | Non applicable (échanges standards TCP) | Frames <code>SETTINGS</code>, <code>WINDOW_UPDATE</code>, etc.
+Multiplexage | Les requêtes sont séquentielles. | Deux requêtes (<code>/robots.txt</code> et <code>/humans.txt</code>) simultanées.
+En-têtes et compression | Les en-têtes sont envoyés en clair. | Compression observée dans les frames <code>HEADERS</code>.
 
 <hr>
 <h3>Avantages de HTTP/2 par rapport à HTTP/1.1</h3>

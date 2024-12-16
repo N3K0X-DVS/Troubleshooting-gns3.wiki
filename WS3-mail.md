@@ -72,5 +72,3 @@ La capture montre la consultation d'e-mails via IMAP entre **131.151.37.122** (c
 - Le **schéma** illustre clairement les services nécessaires (**DNS**, **SMTP**, **IMAP**) pour le fonctionnement du mail.  
 - Les **traces Wireshark** détaillent l'envoi via **SMTP** et la consultation via **IMAP** avec des échanges protocolaires bien expliqués.  
 - Les étapes principales (établissement de connexion, transfert de données, fermeture de session) sont visibles dans les captures.
-
-Ce travail démontre une bonne compréhension des **protocoles réseau** nécessaires pour la communication e-mail.

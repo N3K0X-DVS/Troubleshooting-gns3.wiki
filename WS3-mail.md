@@ -44,7 +44,7 @@ La capture montre les étapes de la communication SMTP entre **192.168.10.11** (
 
 ## **3. Traces Wireshark pour IMAP (consultation de mail)**
 
-![Trace IMAP](https://github.com/linadu2/Troubleshooting-gns3/blob/main/wiresahrk%20imap.png)
+![Trace IMAP](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/wiresahrk%20imap.png)
 > Crédits : https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/imap.cap  
 
 ### **Extraits clés des échanges IMAP :**

@@ -19,7 +19,7 @@ Le schéma montre les étapes nécessaires pour l'envoi et la réception d'un e-
 
 ## **2. Traces Wireshark pour SMTP (envoi de mail)**
 
-![Trace SMTP](https://github.com/linadu2/Troubleshooting-gns3/blob/main/wireshark%20smtp.png)
+![Trace SMTP](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/wireshark%20smtp.png)
 
 ### **Extraits clés des échanges SMTP :**
 La capture montre les étapes de la communication SMTP entre **192.168.10.11** (client) et **192.168.10.5** (serveur SMTP) :

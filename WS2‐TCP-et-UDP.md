@@ -1,55 +1,82 @@
-### TH1-1 : **Explication des services rendus par la couche transport (fiabilité, multiplexage, etc.) et les protocoles TCP et UDP**
-
-#### 1. **L'analyse identifie clairement une connexion TCP complète**  
-Dans **Screen2**, la connexion TCP est identifiable via le **3-Way Handshake** :  
-- **Trame 1** : `SYN` envoyé par **192.168.1.2** vers **174.143.213.184** (initialisation de la connexion).  
-- **Trame 2** : `SYN-ACK` renvoyé par **174.143.213.184**.  
-- **Trame 3** : `ACK` final par **192.168.1.2**, complétant le handshake.  
-
-Ces trois étapes confirment la mise en place d'une connexion TCP.
+## **1. Connexion TCP complète (screenshot 3)**
+- La connexion TCP suit le modèle **"3-way handshake"** :
+   1. **SYN** : Frame **1** → de `192.168.1.2` à `174.143.213.184` (Seq=0, Len=0).
+   2. **SYN-ACK** : Frame **2** ← réponse du serveur `174.143.213.184` (Seq=0, Ack=1).
+   3. **ACK** : Frame **3** → confirmation par le client (Seq=1, Ack=1).
+   
+   Ces étapes confirment l’ouverture réussie de la connexion TCP.
 
 ---
 
-#### 2. **Ouverture, transmission et fermeture de connexion avec numéros de trames**  
-- **Ouverture** : Trames **1, 2, 3** pour le **3-Way Handshake**.  
-- **Transmission de données** : Exemple avec la trame **4** où une requête HTTP est envoyée. Les **ACK** suivants (comme les trames **6, 8, 10, etc.**) indiquent l'accusé de réception des données.  
-- **Fermeture de connexion** : Les trames de **FIN** ne sont pas visibles dans l'extrait donné, mais elles marquent habituellement la fin d'une connexion TCP.
+## **2. Ouverture, transmission et fermeture de connexion TCP**
+- **Ouverture de connexion** : Frames 1-3 (3-way handshake).
+- **Transmission de données** : À partir de **Frame 4** où une requête **HTTP GET** est envoyée par le client (`/images/layout/logo.png`).
+   - Plusieurs **ACK** (Frames 5-39) montrent l’échange de données.
+   - On note la réassemblage des segments TCP (ex: Frame 6 mentionne "[TCP PDU reassembled in 36]").
+- **Fermeture de connexion** : La fermeture n’est pas présente dans le screenshot 3. Cela indique que la capture s'est arrêtée avant le **4-way FIN-ACK** complet.
 
 ---
 
-#### 3. **Valeurs de fenêtre et options TCP**  
-Exemples visibles dans les trames :  
-- Trame **1** :  
-  - **Win=5840** → Taille de fenêtre initiale.  
-  - **MSS=1460** → Option **Maximum Segment Size**.  
-  - **WS=128** → **Window Scaling** activé.  
+## **3. Valeurs de fenêtre et options TCP**
+- Les valeurs de la **fenêtre TCP** évoluent au cours de la capture :
+   - Exemple : 
+      - **Frame 1** → `Win=5840`
+      - **Frame 20** → `Win=29956`
+      - La fenêtre augmente au fur et à mesure que des **ACK** confirment la réception des données.
+- **Options TCP** (dans la première frame SYN) :
+   - **MSS=1460** : Taille maximale du segment.
+   - **SACK Permitted** : Support de la négociation **Selective Acknowledgment**.
+   - **WS=128** : Facteur d’échelle de la fenêtre TCP.
 
 ---
 
-#### 4. **Évolution des numéros de séquence et d'accusé de réception**  
-L'évolution est observable dans les colonnes **Seq** et **Ack**.  
-- **Trame 1** : `Seq=0`  
-- **Trame 2** : `Ack=1`, **SYN-ACK**.  
-- **Trame 4** : `Seq=1 Ack=1` pour la requête HTTP (progression des numéros de séquence).  
-Chaque paquet **ACK** accuse réception des données précédentes.
+## **4. Évolution des numéros de séquence et d’accusé de réception**
+- Les numéros de **séquence** et **d'accusé de réception** évoluent progressivement dans les échanges :
+   - Frame 1 : **Seq=0**
+   - Frame 2 : **Ack=1**
+   - Frame 5 : **Seq=2897**, **Ack=726**
+   - Cela montre que les segments sont échangés correctement et confirmés par des **ACK**.
 
 ---
 
-#### 5. **Protocole applicatif utilisant TCP et justification de son usage**  
-- Le protocole **HTTP** est utilisé, comme visible dans la **Trame 4** (`GET /images/layout/logo.png HTTP/1.1`).  
-- **Justification** : HTTP utilise TCP pour garantir la fiabilité, la livraison ordonnée des données, et éviter les pertes grâce aux mécanismes de retransmission.
+## **5. Protocole applicatif utilisant TCP**
+- Le protocole applicatif est **HTTP** :
+   - **Frame 4** : Requête **HTTP GET** pour récupérer une ressource `/images/layout/logo.png`.
+   - Le choix de TCP est pertinent pour HTTP en raison de :
+     - **Fiabilité** : Assurance de l’intégrité des données.
+     - **Contrôle de congestion** : Meilleure gestion des transferts.
 
 ---
 
-#### 6. **Identification d'un échange UDP et explication**  
-Il n'y a pas de trame **UDP** dans l'exemple donné. Pour illustrer ce point, il serait nécessaire d'avoir une capture contenant un échange UDP.
+## **6. Analyse UDP (screenshot 2)**
+- **Échange UDP identifié** :
+   - **Exemple 1** : Frame **1, 2** → entre `192.168.129.2` et `224.0.0.7` (multicast).
+   - **Exemple 2** : DNS avec UDP (Frames 28-111) :
+      - Standard query pour résoudre des noms de domaine comme `push.services.mozilla.com`.
+- **Particularité d’UDP** :
+   - Contrairement à TCP, UDP n’a pas de connexion établie.
+   - Les échanges DNS se font via UDP pour leur **rapidité** (pas de surcharge due à un handshake).
 
 ---
 
-#### 7. **Illustration des champs d'en-tête UDP**  
-Sans trame UDP, il n'est pas possible d'illustrer les champs **Source Port**, **Destination Port**, **Length** et **Checksum**.
+## **7. Champs d’en-tête UDP**
+- **Source port** et **Destination port** :
+   - Ex : Frame **1** → **8001 → 8001**.
+- **Length** : Indique la taille totale du paquet UDP (ex : Frame 1, Length=200).
+- **Checksum** : Présent dans les en-têtes mais rarement vérifié.
 
 ---
 
-#### 8. **Protocole applicatif utilisant UDP et justification**  
-À compléter si des trames UDP sont ajoutées.
+## **8. Protocole applicatif utilisant UDP**
+- Le protocole **DNS** est clairement identifié dans les frames :
+   - Exemple : Frame **28** → Requête pour `push.services.mozilla.com`.
+   - Le choix de **UDP** est justifié pour DNS car :
+     - La **rapidité** est prioritaire.
+     - Les requêtes DNS sont généralement de petite taille, ce qui ne nécessite pas la fiabilité de TCP.
+
+---
+
+## **Conclusion générale**
+1. **Connexion TCP** : Ouverture, transmission (HTTP), et évolution des numéros sont observées.
+2. **Échange UDP** : Utilisé pour DNS avec explications sur la rapidité d’UDP.
+3. Analyse complète des en-têtes, options, et choix des protocoles est réalisée selon la checklist.

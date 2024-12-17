@@ -8,7 +8,7 @@ UDP:
 ---
 
 ## **1. Connexion TCP complète**
-- La connexion TCP suit le modèle **"3-way handshake"** :
+La connexion TCP suit le modèle **"3-way handshake"** :
    1. **SYN** : Frame **1** → de `192.168.1.2` à `174.143.213.184` (Seq=0, Len=0).
    2. **SYN-ACK** : Frame **2** ← réponse du serveur `174.143.213.184` (Seq=0, Ack=1).
    3. **ACK** : Frame **3** → confirmation par le client (Seq=1, Ack=1).

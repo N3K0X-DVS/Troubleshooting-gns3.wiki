@@ -21,8 +21,7 @@ La connexion TCP suit le modèle **"3-way handshake"** :
 - **Ouverture de connexion** : Frames 1-3 (3-way handshake).
 - **Transmission de données** : À partir de **Frame 4** où une requête **HTTP GET** est envoyée par le client (`/images/layout/logo.png`).
    - Plusieurs **ACK** (Frames 5-39) montrent l’échange de données.
-   - On note la réassemblage des segments TCP (ex: Frame 6 mentionne "[TCP PDU reassembled in 36]").
-- **Fermeture de connexion** : La fermeture n’est pas présente dans le screenshot 3. Cela indique que la capture s'est arrêtée avant le **4-way FIN-ACK** complet.
+- **Fermeture de connexion**
 
 ---
 

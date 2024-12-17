@@ -1,4 +1,4 @@
-## **1. Connexion TCP complète (screenshot 3)**
+## **1. Connexion TCP complète**
 - La connexion TCP suit le modèle **"3-way handshake"** :
    1. **SYN** : Frame **1** → de `192.168.1.2` à `174.143.213.184` (Seq=0, Len=0).
    2. **SYN-ACK** : Frame **2** ← réponse du serveur `174.143.213.184` (Seq=0, Ack=1).
@@ -48,7 +48,7 @@
 
 ---
 
-## **6. Analyse UDP (screenshot 2)**
+## **6. Analyse UDP**
 - **Échange UDP identifié** :
    - **Exemple 1** : Frame **1, 2** → entre `192.168.129.2` et `224.0.0.7` (multicast).
    - **Exemple 2** : DNS avec UDP (Frames 28-111) :
@@ -73,10 +73,3 @@
    - Le choix de **UDP** est justifié pour DNS car :
      - La **rapidité** est prioritaire.
      - Les requêtes DNS sont généralement de petite taille, ce qui ne nécessite pas la fiabilité de TCP.
-
----
-
-## **Conclusion générale**
-1. **Connexion TCP** : Ouverture, transmission (HTTP), et évolution des numéros sont observées.
-2. **Échange UDP** : Utilisé pour DNS avec explications sur la rapidité d’UDP.
-3. Analyse complète des en-têtes, options, et choix des protocoles est réalisée selon la checklist.

@@ -71,8 +71,6 @@ Chaque trame DNS contient un en-tête structuree, comme le montre la trace :
 
 Ces en-têtes montrent clairement l’association entre requêtes et réponses.
 
-![screen1](https://github.com/NicoHoed/Analyse-de-trace-DNS/blob/main/img/Pasted%20image%2020241210220657.png)
-
 ---
 
 ## 5. **Protocole de transport utilisé**

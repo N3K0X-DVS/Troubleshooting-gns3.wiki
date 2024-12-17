@@ -2,6 +2,9 @@
 TCP:
 ![capture TCP](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/image(2).png)
 
+UDP:
+![capture avec UDP](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/image(3).png)
+
 ## **1. Connexion TCP complète**
 - La connexion TCP suit le modèle **"3-way handshake"** :
    1. **SYN** : Frame **1** → de `192.168.1.2` à `174.143.213.184` (Seq=0, Len=0).

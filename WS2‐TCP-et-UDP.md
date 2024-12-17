@@ -71,7 +71,7 @@ La connexion TCP suit le modèle **"3-way handshake"** :
 - **Source port** et **Destination port** :
    - Ex : Frame **1** → **8001 → 8001**.
 - **Length** : Indique la taille totale du paquet UDP (ex : Frame 1, Length=200).
-- **Checksum** : Présent dans les en-têtes mais rarement vérifié.
+- **Checksum** : Présent dans les en-tête.
 
 ---
 

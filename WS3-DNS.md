@@ -1,6 +1,6 @@
 # Analyse d'une Trace DNS
 trace DNS:
-![screen1](https://github.com/NicoHoed/Analyse-de-trace-DNS/blob/main/img/Pasted%20image%2020241210220657.png)
+![screen1](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/Pasted%20image%2020241210220657.png)
 
 
 

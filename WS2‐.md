@@ -53,7 +53,3 @@ Sans trame UDP, il n'est pas possible d'illustrer les champs **Source Port**, **
 
 #### 8. **Protocole applicatif utilisant UDP et justification**  
 À compléter si des trames UDP sont ajoutées.
-
----
-
-Si tu souhaites des modifications ou des précisions supplémentaires, n'hésite pas à me le dire ! 😊

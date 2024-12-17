@@ -1,5 +1,3 @@
->Le serveur DNS possede l'IP `192.168.0.7` suite a une modification de config. lors de la presentation du TP7.
-
 # Analyse d'une Trace DNS
 
 Cette analyse montre un échange DNS et illustre les concepts du protocole DNS : fonctionnement, hiérarchie, rôle des serveurs, et enregistrements.

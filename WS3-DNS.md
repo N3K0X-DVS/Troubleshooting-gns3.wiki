@@ -1,6 +1,8 @@
 # Analyse d'une Trace DNS
+trace DNS:
+![screen1](https://github.com/NicoHoed/Analyse-de-trace-DNS/blob/main/img/Pasted%20image%2020241210220657.png)
 
-Cette analyse montre un échange DNS et illustre les concepts du protocole DNS : fonctionnement, hiérarchie, rôle des serveurs, et enregistrements.
+
 
 ---
 

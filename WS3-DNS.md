@@ -1,5 +1,5 @@
 # Analyse d'une Trace DNS
-trace DNS:
+trace DNS(apres TP7 gns3):
 ![screen1](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/Pasted%20image%2020241210220657.png)
 
 

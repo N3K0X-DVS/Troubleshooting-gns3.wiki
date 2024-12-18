@@ -29,9 +29,9 @@ La connexion TCP suit le modèle **"3-way handshake"** et **4-way FIN-ACK** pour
       - Exemple : **Frame 15** → Seq=2921, Ack=1.
 
 - **Fermeture de connexion** :
-  1. **FIN** : Frame **32** → `192.168.200.135` demande la fermeture (Seq=9520, Ack=64128).
-  2. **FIN-ACK** : Frame **33** ← `192.168.200.21` répond avec FIN et ACK (Seq=64128, Ack=9521).
-  3. **ACK** : Frame **35** → confirmation finale (Ack=64129).
+1. **FIN** : Frame **32** → `192.168.200.135` demande la fermeture (Seq=9520, Ack=64128).
+2. **FIN-ACK** : Frame **33** ← `192.168.200.21` répond avec FIN et ACK (Seq=64128, Ack=9521).
+3. **ACK** : Frame **35** → confirmation finale (Ack=64129).
 
    ✅ **Connexion TCP fermée proprement.**
 

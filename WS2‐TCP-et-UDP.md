@@ -1,6 +1,6 @@
 ## capture TCP et UDP:
 TCP:
-![capture TCP](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/image(2).png)
+![capture TCP](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/image(3).png)
 
 UDP:
 ![capture avec UDP](https://github.com/N3K0X-DVS/Troubleshooting-gns3/blob/main/img/image(1).png)

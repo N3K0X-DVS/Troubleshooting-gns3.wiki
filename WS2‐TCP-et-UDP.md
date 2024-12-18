@@ -10,47 +10,56 @@ UDP:
 
 ---
 
-## **1. Connexion TCP complète**
-La connexion TCP suit le modèle **"3-way handshake"** :
-   1. **SYN** : Frame **1** → de `192.168.1.2` à `174.143.213.184` (Seq=0, Len=0).
-   2. **SYN-ACK** : Frame **2** ← réponse du serveur `174.143.213.184` (Seq=0, Ack=1).
-   3. **ACK** : Frame **3** → confirmation par le client (Seq=1, Ack=1).
-   
-   Ces étapes confirment l’ouverture réussie de la connexion TCP.
+## **1. Connexion TCP complète (trace 1)**
+La connexion TCP suit le modèle **"3-way handshake"** et **4-way FIN-ACK** pour la fermeture.
+
+- **Ouverture de connexion** :
+   1. **SYN** : Frame **9** → `192.168.200.135 → 192.168.200.21` (Seq=0, Win=64240).
+   2. **SYN-ACK** : Frame **10** ← réponse de `192.168.200.21` (Seq=0, Ack=1, Win=64240).
+   3. **ACK** : Frame **11** → confirmation par `192.168.200.135` (Seq=1, Ack=1).
+
+   ✅ **Connexion TCP établie.**
+
+- **Transmission de données** :
+   - À partir de la **Frame 13**, les échanges de données commencent.
+   - Les numéros de séquence évoluent de manière incrémentielle :
+      - **Frame 13** : Seq=1461, Ack=1.
+      - **Frame 17** : Seq=5841, Ack=1.
+   - Les données sont confirmées par des **ACK** réguliers :
+      - Exemple : **Frame 15** → Seq=2921, Ack=1.
+
+- **Fermeture de connexion** :
+   1. **FIN** : Frame **32** → `192.168.200.135` demande la fermeture (Seq=9520, Ack=64128).
+   2. **FIN-ACK** : Frame **33** ← `192.168.200.21` répond avec FIN et ACK (Seq=64128, Ack=9521).
+   3. **ACK** : Frame **35** → confirmation finale (Ack=64129).
+
+   ✅ **Connexion TCP fermée proprement.**
 
 ---
 
-## **2. Ouverture, transmission et fermeture de connexion TCP**
-- **Ouverture de connexion** : Frames 1-3 (3-way handshake).
-- **Transmission de données** : À partir de **Frame 4** où une requête **HTTP GET** est envoyée par le client (`/images/layout/logo.png`).
-   - Plusieurs **ACK** (Frames 5-39) montrent l’échange de données.
-- **Fermeture de connexion**
+## **2. Valeurs de fenêtre et options TCP**
+- **Valeurs de fenêtre** :
+   - **Frame 9** : Win=64240 (initial).
+   - **Frame 10** : Win=64240.
+   - **Frame 25** : Win=262656.
+- **Options TCP** (observées dans la Frame 9 SYN) :
+   - **MSS=1460** : Taille maximale des segments.
+   - **WS=256** : Facteur d’échelle pour augmenter la taille de la fenêtre.
+   - **SACK_PERM** : Indique la prise en charge des SACK (Selective Acknowledgment).
 
 ---
 
-## **3. Valeurs de fenêtre et options TCP**
-- Les valeurs de la **fenêtre TCP** évoluent au cours de la capture :
-   - Exemple : 
-      - **Frame 1** → `Win=5840`
-      - **Frame 20** → `Win=29956`
-      - La fenêtre augmente au fur et à mesure que des **ACK** confirment la réception des données.
-- **Options TCP** (dans la première frame SYN) :
-   - **MSS=1460** : Taille maximale du segment.
-   - **SACK Permitted** : Support de la négociation **Selective Acknowledgment**.
-   - **WS=128** : Facteur d’échelle de la fenêtre TCP.
+## **3. Évolution des numéros de séquence et d’accusé de réception**
+Les numéros de **séquence** et d’**accusé de réception** progressent :
+   - **Frame 9** : Seq=0, Ack=0.
+   - **Frame 11** : Seq=1, Ack=1 (connexion établie).
+   - **Frame 25** : Seq=8761, Ack=64128.
+
+Cela montre un échange de données cohérent, avec des **ACK** réguliers pour confirmer la réception.
 
 ---
 
-## **4. Évolution des numéros de séquence et d’accusé de réception**
-- Les numéros de **séquence** et **d'accusé de réception** évoluent progressivement dans les échanges :
-   - Frame 1 : **Seq=0**
-   - Frame 2 : **Ack=1**
-   - Frame 5 : **Seq=2897**, **Ack=726**
-   - Cela montre que les segments sont échangés correctement et confirmés par des **ACK**.
-
----
-
-## **5. Protocole applicatif utilisant TCP**
+## **4. Protocole applicatif utilisant TCP(trace 2)**
 - Le protocole applicatif est **HTTP** :
    - **Frame 4** : Requête **HTTP GET** pour récupérer une ressource `/images/layout/logo.png`.
    - Le choix de TCP est pertinent pour HTTP en raison de :
@@ -59,7 +68,7 @@ La connexion TCP suit le modèle **"3-way handshake"** :
 
 ---
 
-## **6. Analyse UDP**
+## **5. Analyse UDP**
 - **Échange UDP identifié** :
    - **Exemple 1** : Frame **1, 2** → entre `192.168.129.2` et `224.0.0.7` (multicast).
    - **Exemple 2** : DNS avec UDP (Frames 28-111) :
@@ -70,7 +79,7 @@ La connexion TCP suit le modèle **"3-way handshake"** :
 
 ---
 
-## **7. Champs d’en-tête UDP**
+## **6. Champs d’en-tête UDP**
 - **Source port** et **Destination port** :
    - Ex : Frame **1** → **8001 → 8001**.
 - **Length** : Indique la taille totale du paquet UDP (ex : Frame 1, Length=200).
@@ -78,7 +87,7 @@ La connexion TCP suit le modèle **"3-way handshake"** :
 
 ---
 
-## **8. Protocole applicatif utilisant UDP**
+## **7. Protocole applicatif utilisant UDP**
 - Le protocole **DNS** est clairement identifié dans les frames :
    - Exemple : Frame **28** → Requête pour `push.services.mozilla.com`.
    - Le choix de **UDP** est justifié pour DNS car :

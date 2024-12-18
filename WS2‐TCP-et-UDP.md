@@ -54,6 +54,9 @@ Les numéros de **séquence** et d’**accusé de réception** progressent :
    - **Frame 9** : Seq=0, Ack=0.
    - **Frame 11** : Seq=1, Ack=1 (connexion établie).
    - **Frame 25** : Seq=8761, Ack=64128.
+   - **Frame 25** : Seq=8761, Ack=64128.
+   - **Frame 25** : Seq=8761, Ack=64128.
+   - **Frame 25** : Seq=8761, Ack=64128.
 
 Cela montre un échange de données cohérent, avec des **ACK** réguliers pour confirmer la réception.
 

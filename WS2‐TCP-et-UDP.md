@@ -14,6 +14,7 @@ UDP:
 La connexion TCP suit le modèle **"3-way handshake"** et **4-way FIN-ACK** pour la fermeture.
 
 - **Ouverture de connexion** :
+
    1. **SYN** : Frame **9** → `192.168.200.135 → 192.168.200.21` (Seq=0, Win=64240).
    2. **SYN-ACK** : Frame **10** ← réponse de `192.168.200.21` (Seq=0, Ack=1, Win=64240).
    3. **ACK** : Frame **11** → confirmation par `192.168.200.135` (Seq=1, Ack=1).

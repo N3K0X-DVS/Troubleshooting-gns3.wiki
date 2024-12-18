@@ -60,7 +60,6 @@ Les numéros de **séquence** et d’**accusé de réception** progressent :
    - **Frame 16** : Seq=2921, Ack=1, Len=1460.
    - **Frame 17** : Seq=1, Ack=4381, Len=0.
    - **Frame ...** : ...
-   - **Frame 25** : Seq=8761, Ack=64128.
 
 Cela montre un échange de données cohérent, avec des **ACK** réguliers pour confirmer la réception.
 

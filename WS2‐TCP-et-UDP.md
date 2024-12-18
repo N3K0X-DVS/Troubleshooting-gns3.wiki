@@ -53,9 +53,10 @@ La connexion TCP suit le modèle **"3-way handshake"** et **4-way FIN-ACK** pour
 Les numéros de **séquence** et d’**accusé de réception** progressent :
    - **Frame 9** : Seq=0, Ack=0.
    - **Frame 11** : Seq=1, Ack=1 (connexion établie).
-   - **Frame 25** : Seq=8761, Ack=64128.
-   - **Frame 25** : Seq=8761, Ack=64128.
-   - **Frame 25** : Seq=8761, Ack=64128.
+   - **Frame 12** : Seq=8761, Ack=64128.
+   - **Frame 13** : Seq=8761, Ack=64128.
+   - **Frame 14** : Seq=8761, Ack=64128.
+   - **Frame ...** : ...
    - **Frame 25** : Seq=8761, Ack=64128.
 
 Cela montre un échange de données cohérent, avec des **ACK** réguliers pour confirmer la réception.
